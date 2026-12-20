@@ -1,0 +1,955 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "9a21fefc207d287952d88a06d73eb5e2",
+    "entities": [
+      {
+        "tableName": "installation_configuration",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `tankShape` TEXT NOT NULL, `tankHeightCm` REAL NOT NULL, `tankRadiusCm` REAL NOT NULL, `tankSideLengthCm` REAL NOT NULL, `sensorReferenceDistanceCm` REAL NOT NULL, `sensorMountingPosition` TEXT NOT NULL, `calculatedCapacityLiters` REAL NOT NULL, `preferredLengthUnit` TEXT NOT NULL, `installationCompleted` INTEGER NOT NULL, `configVersion` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, `syncStatus` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tankShape",
+            "columnName": "tankShape",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tankHeightCm",
+            "columnName": "tankHeightCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tankRadiusCm",
+            "columnName": "tankRadiusCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tankSideLengthCm",
+            "columnName": "tankSideLengthCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensorReferenceDistanceCm",
+            "columnName": "sensorReferenceDistanceCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensorMountingPosition",
+            "columnName": "sensorMountingPosition",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calculatedCapacityLiters",
+            "columnName": "calculatedCapacityLiters",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preferredLengthUnit",
+            "columnName": "preferredLengthUnit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "installationCompleted",
+            "columnName": "installationCompleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "configVersion",
+            "columnName": "configVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "syncStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "simple_settings",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `dosageMlPerLiter` REAL NOT NULL, `medicineCapacityMl` REAL NOT NULL, `currentMedicineQuantityMl` REAL NOT NULL, `localVersion` INTEGER NOT NULL, `deviceSyncedVersion` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, `syncStatus` TEXT NOT NULL, `lastSyncRejectionReason` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dosageMlPerLiter",
+            "columnName": "dosageMlPerLiter",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "medicineCapacityMl",
+            "columnName": "medicineCapacityMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentMedicineQuantityMl",
+            "columnName": "currentMedicineQuantityMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localVersion",
+            "columnName": "localVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceSyncedVersion",
+            "columnName": "deviceSyncedVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "syncStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSyncRejectionReason",
+            "columnName": "lastSyncRejectionReason",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "advanced_settings",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `fullTankToleranceCm` REAL NOT NULL, `sensorTimeoutMs` INTEGER NOT NULL, `minValidDistanceCm` REAL NOT NULL, `maxValidDistanceCm` REAL NOT NULL, `measurementValidationEnabled` INTEGER NOT NULL, `invalidReadingPolicy` TEXT NOT NULL, `consecutiveInvalidThreshold` INTEGER NOT NULL, `pumpFlowRateMlPerSec` REAL NOT NULL, `maxPumpDurationSec` INTEGER NOT NULL, `pumpSafetyTimeoutSec` INTEGER NOT NULL, `relayActivationMode` TEXT NOT NULL, `fullTankMeasurementIntervalHours` INTEGER NOT NULL, `partialTankMeasurementIntervalMinutes` INTEGER NOT NULL, `routerWifiSsid` TEXT NOT NULL, `routerPasswordConfigured` INTEGER NOT NULL, `encryptedPendingRouterPassword` TEXT, `espHotspotSsid` TEXT NOT NULL, `wifiFallbackPolicy` TEXT NOT NULL, `autoHotspotFallbackEnabled` INTEGER NOT NULL, `deviceAuthPasswordSalt` TEXT NOT NULL, `deviceAuthPasswordHash` TEXT NOT NULL, `encryptedPendingAuthPassword` TEXT, `automaticSynchronizationEnabled` INTEGER NOT NULL, `errorMonitoringEnabled` INTEGER NOT NULL, `autoSyncLogsOnConnect` INTEGER NOT NULL, `localVersion` INTEGER NOT NULL, `deviceSyncedVersion` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, `syncStatus` TEXT NOT NULL, `lastSyncRejectionReason` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fullTankToleranceCm",
+            "columnName": "fullTankToleranceCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensorTimeoutMs",
+            "columnName": "sensorTimeoutMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minValidDistanceCm",
+            "columnName": "minValidDistanceCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxValidDistanceCm",
+            "columnName": "maxValidDistanceCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "measurementValidationEnabled",
+            "columnName": "measurementValidationEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "invalidReadingPolicy",
+            "columnName": "invalidReadingPolicy",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consecutiveInvalidThreshold",
+            "columnName": "consecutiveInvalidThreshold",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pumpFlowRateMlPerSec",
+            "columnName": "pumpFlowRateMlPerSec",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxPumpDurationSec",
+            "columnName": "maxPumpDurationSec",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pumpSafetyTimeoutSec",
+            "columnName": "pumpSafetyTimeoutSec",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "relayActivationMode",
+            "columnName": "relayActivationMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fullTankMeasurementIntervalHours",
+            "columnName": "fullTankMeasurementIntervalHours",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "partialTankMeasurementIntervalMinutes",
+            "columnName": "partialTankMeasurementIntervalMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routerWifiSsid",
+            "columnName": "routerWifiSsid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routerPasswordConfigured",
+            "columnName": "routerPasswordConfigured",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedPendingRouterPassword",
+            "columnName": "encryptedPendingRouterPassword",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "espHotspotSsid",
+            "columnName": "espHotspotSsid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wifiFallbackPolicy",
+            "columnName": "wifiFallbackPolicy",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "autoHotspotFallbackEnabled",
+            "columnName": "autoHotspotFallbackEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceAuthPasswordSalt",
+            "columnName": "deviceAuthPasswordSalt",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceAuthPasswordHash",
+            "columnName": "deviceAuthPasswordHash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedPendingAuthPassword",
+            "columnName": "encryptedPendingAuthPassword",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "automaticSynchronizationEnabled",
+            "columnName": "automaticSynchronizationEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorMonitoringEnabled",
+            "columnName": "errorMonitoringEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "autoSyncLogsOnConnect",
+            "columnName": "autoSyncLogsOnConnect",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localVersion",
+            "columnName": "localVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceSyncedVersion",
+            "columnName": "deviceSyncedVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "syncStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSyncRejectionReason",
+            "columnName": "lastSyncRejectionReason",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "pump_calibration",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `testDurationSeconds` INTEGER NOT NULL, `measuredQuantityMl` REAL NOT NULL, `calculatedFlowRateMlPerSec` REAL NOT NULL, `lastCalibrationEpochMs` INTEGER, `calibrationStatus` TEXT NOT NULL, `hasInlineFlowSensor` INTEGER NOT NULL, `syncStatus` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "testDurationSeconds",
+            "columnName": "testDurationSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "measuredQuantityMl",
+            "columnName": "measuredQuantityMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calculatedFlowRateMlPerSec",
+            "columnName": "calculatedFlowRateMlPerSec",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastCalibrationEpochMs",
+            "columnName": "lastCalibrationEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "calibrationStatus",
+            "columnName": "calibrationStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasInlineFlowSensor",
+            "columnName": "hasInlineFlowSensor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "syncStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "medicine_inventory",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `storageCapacityMl` REAL NOT NULL, `initialQuantityMl` REAL NOT NULL, `currentRemainingMl` REAL NOT NULL, `totalConsumedMl` REAL NOT NULL, `dispensedInCurrentCycleMl` REAL NOT NULL, `currentDosingCycleId` TEXT NOT NULL, `lastRefillEpochMs` INTEGER, `lastDosingEpochMs` INTEGER, `lastProcessedLogEpochMs` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "storageCapacityMl",
+            "columnName": "storageCapacityMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "initialQuantityMl",
+            "columnName": "initialQuantityMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentRemainingMl",
+            "columnName": "currentRemainingMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalConsumedMl",
+            "columnName": "totalConsumedMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dispensedInCurrentCycleMl",
+            "columnName": "dispensedInCurrentCycleMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentDosingCycleId",
+            "columnName": "currentDosingCycleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastRefillEpochMs",
+            "columnName": "lastRefillEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastDosingEpochMs",
+            "columnName": "lastDosingEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastProcessedLogEpochMs",
+            "columnName": "lastProcessedLogEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updatedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "operation_logs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `deviceLogId` TEXT NOT NULL, `timestampEpochMs` INTEGER NOT NULL, `category` TEXT NOT NULL, `operationType` TEXT NOT NULL, `relevantValues` TEXT NOT NULL, `resultSummary` TEXT NOT NULL, `status` TEXT NOT NULL, `errorCode` TEXT, `medicineDeltaMl` REAL NOT NULL, `isSimulated` INTEGER NOT NULL, `syncedAtEpochMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "localId",
+            "columnName": "localId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceLogId",
+            "columnName": "deviceLogId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampEpochMs",
+            "columnName": "timestampEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operationType",
+            "columnName": "operationType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "relevantValues",
+            "columnName": "relevantValues",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resultSummary",
+            "columnName": "resultSummary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorCode",
+            "columnName": "errorCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "medicineDeltaMl",
+            "columnName": "medicineDeltaMl",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSimulated",
+            "columnName": "isSimulated",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAtEpochMs",
+            "columnName": "syncedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "localId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_operation_logs_deviceLogId",
+            "unique": true,
+            "columnNames": [
+              "deviceLogId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_operation_logs_deviceLogId` ON `${TABLE_NAME}` (`deviceLogId`)"
+          },
+          {
+            "name": "index_operation_logs_timestampEpochMs",
+            "unique": false,
+            "columnNames": [
+              "timestampEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operation_logs_timestampEpochMs` ON `${TABLE_NAME}` (`timestampEpochMs`)"
+          },
+          {
+            "name": "index_operation_logs_category",
+            "unique": false,
+            "columnNames": [
+              "category"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operation_logs_category` ON `${TABLE_NAME}` (`category`)"
+          }
+        ]
+      },
+      {
+        "tableName": "error_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `errorCode` TEXT NOT NULL, `description` TEXT NOT NULL, `category` TEXT NOT NULL, `severity` TEXT NOT NULL, `firstOccurrenceEpochMs` INTEGER NOT NULL, `lastOccurrenceEpochMs` INTEGER NOT NULL, `occurrenceCount` INTEGER NOT NULL, `status` TEXT NOT NULL, `suggestedAction` TEXT NOT NULL, `isSimulated` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorCode",
+            "columnName": "errorCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "severity",
+            "columnName": "severity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstOccurrenceEpochMs",
+            "columnName": "firstOccurrenceEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastOccurrenceEpochMs",
+            "columnName": "lastOccurrenceEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "occurrenceCount",
+            "columnName": "occurrenceCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "suggestedAction",
+            "columnName": "suggestedAction",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSimulated",
+            "columnName": "isSimulated",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_error_records_errorCode",
+            "unique": true,
+            "columnNames": [
+              "errorCode"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_error_records_errorCode` ON `${TABLE_NAME}` (`errorCode`)"
+          }
+        ]
+      },
+      {
+        "tableName": "notification_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `dedupKey` TEXT NOT NULL, `category` TEXT NOT NULL, `title` TEXT NOT NULL, `message` TEXT NOT NULL, `timestampEpochMs` INTEGER NOT NULL, `isRead` INTEGER NOT NULL, `severity` TEXT NOT NULL, `sourceLabel` TEXT NOT NULL, `isSimulated` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dedupKey",
+            "columnName": "dedupKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "message",
+            "columnName": "message",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampEpochMs",
+            "columnName": "timestampEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isRead",
+            "columnName": "isRead",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "severity",
+            "columnName": "severity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceLabel",
+            "columnName": "sourceLabel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSimulated",
+            "columnName": "isSimulated",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_notification_records_dedupKey",
+            "unique": true,
+            "columnNames": [
+              "dedupKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_notification_records_dedupKey` ON `${TABLE_NAME}` (`dedupKey`)"
+          }
+        ]
+      },
+      {
+        "tableName": "device_information",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deviceId` TEXT NOT NULL, `deviceName` TEXT NOT NULL, `firmwareVersion` TEXT NOT NULL, `protocolAdapterName` TEXT NOT NULL, `connectionMode` TEXT NOT NULL, `activeSsid` TEXT NOT NULL, `signalStrengthDbm` INTEGER, `sdCardMounted` INTEGER NOT NULL, `sdCardFreeMb` INTEGER, `sdCardTotalMb` INTEGER, `uptimeSeconds` INTEGER NOT NULL, `lastRestartEpochMs` INTEGER, `lastConnectedEpochMs` INTEGER, `lastSuccessfulSyncEpochMs` INTEGER, `redErrorLedActive` INTEGER NOT NULL, PRIMARY KEY(`deviceId`))",
+        "fields": [
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceName",
+            "columnName": "deviceName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firmwareVersion",
+            "columnName": "firmwareVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protocolAdapterName",
+            "columnName": "protocolAdapterName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "connectionMode",
+            "columnName": "connectionMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeSsid",
+            "columnName": "activeSsid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "signalStrengthDbm",
+            "columnName": "signalStrengthDbm",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sdCardMounted",
+            "columnName": "sdCardMounted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sdCardFreeMb",
+            "columnName": "sdCardFreeMb",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sdCardTotalMb",
+            "columnName": "sdCardTotalMb",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "uptimeSeconds",
+            "columnName": "uptimeSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastRestartEpochMs",
+            "columnName": "lastRestartEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastConnectedEpochMs",
+            "columnName": "lastConnectedEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastSuccessfulSyncEpochMs",
+            "columnName": "lastSuccessfulSyncEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "redErrorLedActive",
+            "columnName": "redErrorLedActive",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "deviceId"
+          ]
+        }
+      },
+      {
+        "tableName": "synchronization_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestampEpochMs` INTEGER NOT NULL, `direction` TEXT NOT NULL, `changedFieldsSummary` TEXT NOT NULL, `localConfigVersion` INTEGER NOT NULL, `deviceConfigVersion` INTEGER NOT NULL, `status` TEXT NOT NULL, `message` TEXT NOT NULL, `isSimulated` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampEpochMs",
+            "columnName": "timestampEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "direction",
+            "columnName": "direction",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "changedFieldsSummary",
+            "columnName": "changedFieldsSummary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localConfigVersion",
+            "columnName": "localConfigVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceConfigVersion",
+            "columnName": "deviceConfigVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "message",
+            "columnName": "message",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSimulated",
+            "columnName": "isSimulated",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_synchronization_records_timestampEpochMs",
+            "unique": false,
+            "columnNames": [
+              "timestampEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_synchronization_records_timestampEpochMs` ON `${TABLE_NAME}` (`timestampEpochMs`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9a21fefc207d287952d88a06d73eb5e2')"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+**/build/
+*.hprof
+
+# Local Android Studio / SDK configuration
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+
+# Built application binaries & keystores
+*.apk
+*.ap_
+*.aab
+*.dex
+*.jks
+*.keystore
+
+# Arduino / ESP8266 build artifacts
+esp8266_firmware/**/build/
+*.bin
+*.elf
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log

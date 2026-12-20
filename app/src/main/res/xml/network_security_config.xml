@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Allows plain HTTP only for local-network ESP8266 testing where the router assigns
+    dynamic LAN IPs (e.g., 192.168.x.x) or the ESP8266 hosts a direct hotspot (e.g., 192.168.4.1).
+    Do NOT expose the ESP8266 HTTP server to the public internet.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
